@@ -1,0 +1,350 @@
+﻿<Window x:Class="WpfApp_Tecsup2023.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tecsup 2023 - Sistema de Gestión Estudiantil" 
+        Height="700" 
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#f8f9fa">
+
+    <Window.Resources>
+        <!-- Gradientes -->
+        <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#1e3c72" Offset="0"/>
+            <GradientStop Color="#2a5298" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ButtonGradient" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#11998e" Offset="0"/>
+            <GradientStop Color="#38ef7d" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Estilo para botones modernos -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource ButtonGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#7c8fe8" Offset="0"/>
+                                            <GradientStop Color="#8b5fbf" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Estilo para TextBox moderno -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#e9ecef"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#667eea"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Estilo para headers del DataGrid -->
+        <Style x:Key="DataGridHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource HeaderGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Height" Value="45"/>
+        </Style>
+
+        <!-- Estilo para botón de mostrar todos -->
+        <Style x:Key="AccentButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#0fb9b1" Offset="0"/>
+                                            <GradientStop Color="#3beb7f" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header superior con gradiente -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradient}">
+            <Grid Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo/Icono -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="40" Height="40" Fill="#38ef7d" Margin="0,0,15,0"/>
+                    <TextBlock Text="🎓" FontSize="24" VerticalAlignment="Center" Margin="-32,0,0,0"/>
+                </StackPanel>
+
+                <!-- Título principal -->
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="SISTEMA DE GESTIÓN ESTUDIANTIL"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="TECSUP 2023 - DataReader Implementation"
+                               FontSize="12"
+                               Foreground="#b3c6ff"
+                               HorizontalAlignment="Center"
+                               Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <!-- Información del desarrollador -->
+                <Border Grid.Column="2" 
+                        Background="#40FFFFFF" 
+                        CornerRadius="15" 
+                        Padding="15,8"
+                        VerticalAlignment="Center">
+                    <StackPanel>
+                        <TextBlock Text="Desarrollado por:"
+                                   FontSize="9"
+                                   Foreground="#b3c6ff"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Yadhira Alcántara"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="6C24C"
+                                   FontSize="10"
+                                   Foreground="#38ef7d"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Panel de búsqueda mejorado -->
+        <Border Grid.Row="1" 
+                Background="White" 
+                Margin="20,20,20,0"
+                CornerRadius="12"
+                Padding="25"
+                BorderBrush="#e9ecef"
+                BorderThickness="1">
+
+            <StackPanel>
+                <TextBlock Text="🔍 Centro de Búsqueda de Estudiantes"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#495057"
+                           Margin="0,0,0,15"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="Buscar por nombre:"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"
+                               FontSize="14"
+                               Foreground="#6c757d"
+                               Margin="0,0,15,0"/>
+
+                    <TextBox x:Name="txtBuscar"
+                             Style="{StaticResource ModernTextBox}"
+                             Width="300"
+                             Height="40"
+                             Margin="0,0,20,0"
+                             ToolTip="Ingresa el nombre del estudiante para buscar"/>
+
+                    <Button x:Name="btnBuscar"
+                            Style="{StaticResource ModernButton}"
+                            Content="🔍 Buscar"
+                            Width="120"
+                            Height="40"
+                            Click="btnBuscar_Click"
+                            Margin="0,0,15,0"/>
+
+                    <Button x:Name="btnMostrarTodos"
+                            Style="{StaticResource AccentButton}"
+                            Content="📋 Ver Todos"
+                            Width="130"
+                            Height="40"
+                            Click="btnMostrarTodos_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- DataGrid moderno -->
+        <Border Grid.Row="2" 
+                Background="White"
+                CornerRadius="12"
+                Margin="20"
+                BorderBrush="#e9ecef"
+                BorderThickness="1">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" 
+                        Background="#f8f9fa" 
+                        CornerRadius="12,12,0,0"
+                        Padding="20,15">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📊 Lista de Estudiantes - "
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#495057"/>
+                        <TextBlock Text="Cargado con SqlDataReader"
+                                   FontSize="14"
+                                   FontStyle="Italic"
+                                   Foreground="#6c757d"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- DataGrid -->
+                <DataGrid Grid.Row="1"
+                          x:Name="dgvStudents"
+                          AutoGenerateColumns="False"
+                          AlternatingRowBackground="#f8f9fa"
+                          Background="White"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#e9ecef"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                          FontFamily="Segoe UI"
+                          FontSize="12"
+                          RowHeight="35"
+                          Margin="20,0,20,20">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID PRODUCTO"
+                                            Binding="{Binding ProductId}"
+                                            Width="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Foreground" Value="#495057"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="NOMBRE"
+                                            Binding="{Binding Name}"
+                                            Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="10,5"/>
+                                    <Setter Property="Foreground" Value="#212529"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="PRECIO"
+                                            Binding="{Binding Price, StringFormat=S/. {0:F2}}"
+                                            Width="180">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Foreground" Value="#28a745"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3" Background="{StaticResource HeaderGradient}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="© 2023 TECSUP - Sistema desarrollado con WPF + SqlDataReader"
+                           Foreground="White"
+                           FontSize="11"
+                           Margin="0,0,20,0"/>
+                <Ellipse Width="6" Height="6" Fill="#38ef7d" Margin="0,0,5,0"/>
+                <TextBlock Text="Yadhira Alcantara - 6C24C"
+                           Foreground="#38ef7d"
+                           FontSize="11"
+                           FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
